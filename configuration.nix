@@ -11,11 +11,13 @@
   boot.loader.systemd-boot.editor = false;
   boot.loader.systemd-boot.configurationLimit = 5;
 
-  # Nix Garbage Collector
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
+  # Nix Storage Optimisation
+  nix = {
+    gc.automatic = true;
+    gc.dates = "weekly";
+    gc.options = "--delete-older-than 14d";
+    optimise.automatic = true;
+
   };
 
 
