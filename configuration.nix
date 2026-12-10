@@ -11,6 +11,14 @@
   boot.loader.systemd-boot.editor = false;
   boot.loader.systemd-boot.configurationLimit = 5;
 
+  # Nix Garbage Collector
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
+
   # Hostname
   networking.hostName = "nixbtw";
 
@@ -20,11 +28,13 @@
   # Timezone
   time.timeZone = "Europe/Paris";
   
-  # Locale
+  # Locale and Keyboard Layout
   i18n.defaultLocale = "fr_FR.UTF-8";
+  services.xserver.xkb.layout = "fr";
   console = {
     keyMap = "fr"; 
   };
+
 
   # Sound
   services.pipewire = {
@@ -49,11 +59,9 @@
   };
 
   # Packages
-
-  programs.fish.enable = true;
-
   nixpkgs.config.allowUnfree = true;
 
+  programs.fish.enable = true;
   environment.systemPackages = with pkgs; [
     zoxide
     fzf
@@ -64,7 +72,7 @@
     firefox
   ];
 
-  # Desktop environnement
+  # Desktop Environnement
   services = {
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
