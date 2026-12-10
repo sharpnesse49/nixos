@@ -7,14 +7,9 @@
     ];
 
   # Bootloader
-  boot.loader = {
-    grub = {
-      enable = true;
-      device = "nodev"; # "nodev" is used for UEFI
-      efiSupport = true;
-    };
-    efi.canTouchEfiVariables = true;
-  };
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.editor = false;
+  boot.loader.systemd-boot.configurationLimit = 5;
 
   # Hostname
   networking.hostName = "nixbtw";
@@ -46,6 +41,7 @@
   # User
   users.users.sharpnesse = {
     isNormalUser = true;
+    shell = pkgs.fish;
     extraGroups = [ "wheel" ]; 
     packages = with pkgs; [
       tree
@@ -53,27 +49,39 @@
   };
 
   # Packages
+
+  programs.fish.enable = true;
+
+  nixpkgs.config.allowUnfree = true;
+
   environment.systemPackages = with pkgs; [
+    zoxide
+    fzf
     neovim
     git
     github-cli
-    github-desktop
-    kitty
+    fastfetch
     firefox
   ];
 
   # Desktop environnement
   services = {
-    displayManager.plasma-login-manager.enable = true;
-    desktopManager.plasma6.enable = true;
+    displayManager.gdm.enable = true;
+    desktopManager.gnome.enable = true;
   };
 
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    konsole
-    elisa
-    qrca
-
+  environment.gnome.excludePackages = with pkgs; [
+    epiphany
+    seahorse
+    simple-scan
+    gnome-tour
+    gnome-music
+    gnome-contacts
+    gnome-calendar
+    gnome-connections
   ];
+
+  
 
   system.stateVersion = "26.11"; # Did you read the comment?
 
